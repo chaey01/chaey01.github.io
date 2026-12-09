@@ -4,15 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Week 2 - Code as Nature · Fall 2026</title>
-  <link rel="stylesheet" href="../style.css?v=8">
+  <link rel="stylesheet" href="../style.css?v=9">
 
-  <!-- 이 페이지만: 흰 바탕이라 글자를 검정으로 -->
+  <!-- 이 페이지만: 홈과 같은 밤하늘 배경 + 흰 글씨 -->
   <style>
-    body.week-page { background: #fff; }
+    body.week-page {
+      background: radial-gradient(120% 80% at 50% 0%, #0b1226 0%, var(--bg) 60%) fixed, var(--bg);
+    }
     .week-page header,
     .week-page footer { color: var(--text); }
     .week-page header h1 { color: var(--muted); }
-    .week-page .page-nav a:hover { background: var(--text); color: #fff; }
+    .week-page .page-nav a:hover { background: var(--text); color: var(--bg); }
 
     /* 404 아래 문구 */
     .oops {
@@ -50,7 +52,7 @@
   </div>
 
   <header>
-    <h1>Week 2: Specters of the Web</h1>
+    <h1>Soap 404</h1>
 
   </header>
 
@@ -58,7 +60,6 @@
   <div id="sketch"></div>
 
   <p class="oops">
-    Oops! This page doesn't exist anymore.
     <span>hover to disturb · click to pop</span>
   </p>
 
@@ -71,7 +72,8 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/p5@1.11.8/lib/p5.min.js"></script>
-  <script src="sketch.js?v=2"></script>
+  <script src="sketch.js?v=4"></script>
+  <script src="../stars.js?v=1"></script>
 
 </body>
 </html>

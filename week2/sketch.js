@@ -257,14 +257,14 @@ function drawTile(t) {
   } else {
     ctx.strokeStyle = rgba(c, 0.7);
   }
-  ctx.lineWidth = max(1, r * 0.09);
+  ctx.lineWidth = max(0.8, r * 0.035);   // 무지개 테두리 두께 (숫자를 키우면 두꺼워요)
   ctx.beginPath();
   ctx.arc(0, 0, r - ctx.lineWidth / 2, 0, Math.PI * 2);
   ctx.stroke();
 
   // 4) 얇은 바깥 선 (유리 가장자리)
   ctx.strokeStyle = "rgba(255,255,255,0.9)";
-  ctx.lineWidth = max(0.6, r * 0.025);
+  ctx.lineWidth = max(0.5, r * 0.012);   // 얇은 바깥 선 두께
   ctx.beginPath();
   ctx.arc(0, 0, r - 0.5, 0, Math.PI * 2);
   ctx.stroke();
@@ -307,7 +307,7 @@ function updatePalette() {
     bgEl = document.querySelector(".bg");
   }
   // 지금 배경이 몇 도 돌아갔는지 (배경이 없으면 13초에 한 바퀴로 계산)
-  let deg = ((millis() / 13000) * 360) % 360;
+  let deg = 0;   // 배경이 숨겨져 있으면 색을 돌리지 않고 파랑·보라 그대로
   if (bgEl) {
     const m = /hue-rotate\(([-\d.]+)deg\)/.exec(getComputedStyle(bgEl).filter);
     if (m) deg = parseFloat(m[1]);
