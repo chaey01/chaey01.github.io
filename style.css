@@ -1075,3 +1075,54 @@ body.intro-active .lens-rim {
   bottom: 20px;
   cursor: pointer;
 }
+/* ========================================
+   DARK MODE (검정 배경)
+
+   사이트 전체를 검정 배경 + 흰 글씨로 바꿔요.
+   이 블록은 style.css 맨 아래에 있어야 해요. (위의 흰색 설정을 덮어써요)
+======================================== */
+
+:root {
+  --bg: #000000;
+  --text: #f2f2f2;
+  --muted: rgba(242, 242, 242, 0.5);
+  --line: rgba(255, 255, 255, 0.16);
+  --card: rgba(255, 255, 255, 0.06);
+  --card-hover: rgba(255, 255, 255, 0.12);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* 배경 빛 덩어리는 계속 숨겨요 */
+.bg { display: none; }
+
+/* 아직 작업이 없는 칸: 어두운 유리 */
+.ring-on .thumb.empty {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* 작업 썸네일 그림자: 검정 위에서는 빛으로 */
+.ring-on .thumb {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Week 페이지 버튼 (Generate Meme 등): 어두운 유리 */
+main button {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  color: var(--text);
+}
+main button:hover {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+/* 렌즈 커서 테두리: 검정 위에서 보이게 */
+.lens-rim {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), inset 0 0 0 0.5px rgba(255, 255, 255, 0.35);
+}
