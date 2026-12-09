@@ -75,8 +75,8 @@ function windowResized() {
 function build() {
   tiles = [];
   const cols = TEXT.length * 5 + (TEXT.length - 1) * 1.6;    // 글자 사이 1.6칸 띄우기
-  const fw = window.previewMode ? 0.9 : 0.7;    // 썸네일에서는 화면을 더 크게 채워요
-  const fh = window.previewMode ? 0.66 : 0.48;
+  const fw = window.previewMode ? 0.6 : 0.7;    // 썸네일에서의 404 크기 (작을수록 작게)
+  const fh = window.previewMode ? 0.44 : 0.48;
   cell = min((width * fw) / cols, (height * fh) / 7);
   const totalW = cols * cell;
   const ox = (width - totalW) / 2;

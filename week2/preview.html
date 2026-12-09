@@ -4,8 +4,14 @@
   <meta charset="UTF-8">
   <!-- 홈 화면 W02 썸네일용 -->
   <link rel="stylesheet" href="../style.css">
+  <style>
+    /* 썸네일에서는 404를 살짝 투명하게 */
+    canvas {
+      opacity: 0.6;
+    }
+  </style>
 </head>
-<body class="preview-page" style="background:#fff">
+<body class="preview-page" style="background:radial-gradient(120% 80% at 50% 0%, #0b1226 0%, #05070f 60%) #05070f">
 
   <!-- sketch.js에게 "지금은 썸네일이야"라고 알려 주기 -->
   <script>
@@ -13,7 +19,7 @@
   </script>
 
   <script src="https://cdn.jsdelivr.net/npm/p5@1.11.8/lib/p5.min.js"></script>
-  <script src="sketch.js?v=2"></script>
+  <script src="sketch.js?v=5"></script>
 
 </body>
 </html>
