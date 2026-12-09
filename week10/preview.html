@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- 홈 화면 W10 썸네일용: 캐릭터가 천천히 빙글빙글 돌아요 (만질 수는 없어요) -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.3.1/model-viewer.min.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      /* 홈과 같은 밤하늘 */
+      background: radial-gradient(120% 80% at 50% 0%, #0b1226 0%, #05070f 60%) #05070f;
+    }
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      --poster-color: transparent;
+      --progress-bar-color: transparent;   /* 로딩 막대 숨기기 */
+    }
+  </style>
+</head>
+<body>
+
+  <model-viewer
+    src="avcuaa-wzbdte.glb"
+    alt="Animated character"
+    autoplay
+    auto-rotate
+    auto-rotate-delay="0"
+    rotation-per-second="20deg"
+    camera-orbit="20deg 80deg 105%"
+    interaction-prompt="none"
+    disable-zoom
+    disable-pan
+    shadow-intensity="0"
+    exposure="1.1"
+    loading="lazy">
+  </model-viewer>
+
+</body>
+</html>
