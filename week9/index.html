@@ -1,9 +1,143 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script>
-    window.location.replace("../404.html");
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 9 - Fusing a Body · Code as Nature · Fall 2026</title>
+  <link rel="stylesheet" href="../style.css?v=10">
+
+  <!-- 이 페이지만 쓰는 스타일: 스크롤하며 보는 이미지 페이지 -->
+  <style>
+    /* 홈과 같은 밤하늘 배경 + 스크롤 되게 */
+    body.week-page {
+      overflow: auto;
+      background: radial-gradient(120% 80% at 50% 0%, #0b1226 0%, var(--bg) 60%) fixed, var(--bg);
+    }
+    /* 제목과 버튼을 화면에 고정하지 않고, 위아래에 자연스럽게 */
+    .week-page header,
+    .week-page footer {
+      position: static;
+      color: var(--text);
+      pointer-events: auto;
+    }
+    .week-page header h1 { color: var(--muted); }
+    .week-page .page-nav a:hover { background: var(--text); color: var(--bg); }
+
+    /* 소개 글 */
+    .intro {
+      max-width: 640px;
+      margin: 0 5vw 72px;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* 이미지들 */
+    .process {
+      display: flex;
+      flex-direction: column;
+      gap: 96px;
+      max-width: 1100px;
+      margin: 0 auto 120px;
+      padding: 0 5vw;
+    }
+    .step { margin: 0; }
+    .step img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    /* 사진 아래 설명 */
+    .step figcaption {
+      display: flex;
+      gap: 18px;
+      margin-top: 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .step figcaption b {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* 두 장을 나란히 놓고 싶을 때: <div class="pair"> 안에 figure 두 개 */
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 700px) {
+      .pair { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
+
+<body class="week-page">
+
+  <header>
+    <h1>Fusing a Body</h1>
+  </header>
+
+  <!-- 소개 글: 자유롭게 바꿔요 -->
+  <p class="intro">
+    A character assembled from fragments. Starting from a flat collage, I used Fuser
+    to grow a three-dimensional body: the machine had to invent everything it could
+    not see — the back, the sides, the weight of a limb. What came back was not quite
+    me and not quite the image, but something in between.
+  </p>
+
+  <!--
+    이미지 넣는 법
+    1) week9 폴더 안에 images 폴더를 만들고, 사진을 01.jpg, 02.jpg, 03.jpg ... 이름으로 넣어요.
+    2) 아래 <figure> 하나가 사진 한 장이에요. 사진이 더 많으면 하나를 복사해서 붙이고 번호만 바꿔요.
+    3) figcaption 안의 글자는 그 사진 설명이에요.
+  -->
+  <main class="process">
+
+    <figure class="step">
+      <img src="images/01.jpg" alt="Source collage">
+      <figcaption><b>01</b> Source collage — a front-facing body made in Photoshop</figcaption>
+    </figure>
+
+    <figure class="step">
+      <img src="images/02.jpg" alt="Fuser generation">
+      <figcaption><b>02</b> Fuser — image to 3D, the machine imagines what it cannot see</figcaption>
+    </figure>
+
+    <!-- 두 장 나란히 -->
+    <div class="pair">
+      <figure class="step">
+        <img src="images/03.jpg" alt="Front view">
+        <figcaption><b>03</b> Front</figcaption>
+      </figure>
+      <figure class="step">
+        <img src="images/04.jpg" alt="Back view">
+        <figcaption><b>04</b> Back — invented</figcaption>
+      </figure>
+    </div>
+
+    <figure class="step">
+      <img src="images/05.jpg" alt="Rigged character">
+      <figcaption><b>05</b> Rigged — a skeleton so the body can move</figcaption>
+    </figure>
+
+  </main>
+
+  <footer>
+    <nav class="page-nav">
+      <a href="../index.html">[ RETURN HOME ]</a>
+      <a href="javascript:history.back()">[ GO BACK ]</a>
+    </nav>
+    <p>Code as Nature · Fall 2026</p>
+  </footer>
+
+  <script src="../stars.js?v=1"></script>
+
+</body>
 </html>

@@ -17,8 +17,8 @@ const MAX_STARS = 300;                 // 하늘이 기억하는 별 개수
 const LINK_DIST = 90;                  // 남겨진 별끼리 이어지는 거리(px)
 const TOUCH_DIST = 160;                // 사람(커서)끼리 이어지는 거리(px)
 const GROW_TIME = 1500;                // 이만큼(ms) 꾹 누르면 가장 큰 별
-const DRIFT = 10;                       // 별이 흘러가는 속도 (0이면 멈춰요, 2면 두 배)
-const FLOAT = 15;                       // 별이 위아래로 일렁이는 폭(px)
+const DRIFT = 20;                       // 별이 흘러가는 속도 (0이면 멈춰요, 2면 두 배)
+const FLOAT = 20;                       // 별이 위아래로 일렁이는 폭(px)
 const COLORS = ["#a8f4ff", "#5aa8ff", "#ffffff", "#ff9a4a", "#ff5a78", "#ff9ae0", "#4be3c4"];  // 하늘색, 파랑, 흰색, 주황, 빨강, 분홍, 민트
 
 // ---- 공유 데이터 ----
@@ -104,12 +104,19 @@ function drawConstellations() {
       const ax = p[i].x, ay = p[i].y;
       const bx = p[j].x, by = p[j].y;
       const d = dist(ax, ay, bx, by);
-      if (d < LINK_DIST) {
-        stroke(200, 215, 255, map(d, 0, LINK_DIST, 70, 0));
+      const link = linkDist();
+      if (d < link) {
+        stroke(200, 215, 255, map(d, 0, link, 70, 0));
         line(ax, ay, bx, by);
       }
     }
   }
+}
+
+
+// 별끼리 이어지는 거리: 작은 화면(썸네일)에서는 화면 크기에 맞춰 짧게
+function linkDist() {
+  return window.previewMode ? width * 0.07 : LINK_DIST;
 }
 
 
@@ -185,10 +192,11 @@ function drawPeople(people) {
   for (let i = 0; i < pts.length; i++) {
     for (let j = i + 1; j < pts.length; j++) {
       const d = dist(pts[i].x, pts[i].y, pts[j].x, pts[j].y);
-      if (d < TOUCH_DIST) {
-        const a = map(d, 0, TOUCH_DIST, 160, 0) * min(pts[i].a, pts[j].a);
+      const touch = window.previewMode ? width * 0.12 : TOUCH_DIST;
+      if (d < touch) {
+        const a = map(d, 0, touch, 160, 0) * min(pts[i].a, pts[j].a);
         stroke(230, 238, 255, a);
-        strokeWeight(map(d, 0, TOUCH_DIST, 1.4, 0.3));
+        strokeWeight(map(d, 0, touch, 1.4, 0.3));
         line(pts[i].x, pts[i].y, pts[j].x, pts[j].y);
       }
     }
@@ -197,7 +205,7 @@ function drawPeople(people) {
   // 별 그리기 (사람 별은 조금 크고 은은한 빛이 있어요)
   for (const p of pts) {
     const pulse = 1 + 0.12 * sin(frameCount * 0.08 + p.x);
-    drawStar(p.x, p.y, (p.me ? 4.2 : 4.6) * pulse, p.c, p.a, true);
+    drawStar(p.x, p.y, (p.me ? 4.2 : 4.6) * pulse * (window.previewMode ? 0.6 : 1), p.c, p.a, true);
   }
 }
 
@@ -327,9 +335,10 @@ function updateFakes() {
   for (const f of fakes) {
     f.x = noise(f.seed, t) * 1.2 - 0.1;
     f.y = noise(f.seed + 50, t) * 1.2 - 0.1;
-    if (random() < 0.02) {
-      sky.stars.push({ x: f.x, y: f.y, r: random(1.2, 4.2), c: f.color, t: Date.now() });
-      if (sky.stars.length > 60) sky.stars.shift();
+    // 썸네일은 작으니까 별을 드문드문, 작게, 조금만
+    if (random() < 0.004) {
+      sky.stars.push({ x: random(), y: random(0.1, 0.9), r: random(0.8, 2.6), c: f.color, t: Date.now() });
+      if (sky.stars.length > 18) sky.stars.shift();
     }
   }
 }
