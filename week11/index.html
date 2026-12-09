@@ -1,4 +1,44 @@
-          <a href="https://chaey01.github.io/Papercut-art/" class="week">
-            <div class="thumb"><video src="week13/cover.mp4" autoplay muted loop playsinline></video></div>
-            <div class="meta"><h2>Transcoding and Transmediality</h2><span class="num">Brown Chipping Peaceful Mountain</span></div>
-          </a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brown Chipping Peaceful Mountain · Code as Nature · Fall 2026</title>
+  <link rel="stylesheet" href="../style.css?v=10">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #05070f; }
+
+    /* Papercut 사이트를 화면 가득 보여주기 */
+    .papercut {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* 왼쪽 위 작은 돌아가기 버튼 (작품 위에 떠 있어요) */
+    .back {
+      position: fixed;
+      top: 20px;
+      left: 24px;
+      z-index: 2;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      mix-blend-mode: difference;
+    }
+    .back:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <a class="back" href="../index.html">[ RETURN HOME ]</a>
+
+  <!-- Papercut 작품을 그대로 불러와요 (소리도 나요) -->
+  <iframe class="papercut" src="https://chaey01.github.io/Papercut-art/" title="Brown Chipping Peaceful Mountain" allow="autoplay"></iframe>
+
+</body>
+</html>

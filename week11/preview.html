@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- 홈 화면 Papercut 카드 썸네일용
+       Papercut 사이트의 그림 코드를 그대로 불러와서, 인트로 없이 네 단어를 모두 켠 장면을 보여줘요. (소리 없음) -->
+  <link rel="stylesheet" href="https://chaey01.github.io/Papercut-art/style.css">
+  <style>
+    html, body { margin: 0; overflow: hidden; }
+    /* 썸네일에서는 단어 버튼과 안내 문구 숨기기 */
+    .tags, .invite { display: none !important; }
+  </style>
+</head>
+<body class="ready settled">
+
+  <main class="stage" id="stage">
+    <canvas id="cv"></canvas>
+  </main>
+
+  <!-- 그림 코드가 찾는 단어 버튼 (화면에는 안 보여요) -->
+  <nav class="tags">
+    <button class="tag" data-sense="brown"></button>
+    <button class="tag" data-sense="chipping"></button>
+    <button class="tag" data-sense="peaceful"></button>
+    <button class="tag" data-sense="mountain"></button>
+  </nav>
+
+  <script src="https://chaey01.github.io/Papercut-art/script.js"></script>
+  <script>
+    // 소리는 끄고, 네 단어를 하나씩 차례로 켜요
+    window.addEventListener("load", () => {
+      document.querySelectorAll(".tag").forEach((b, i) => {
+        setTimeout(() => b.click(), 300 + i * 500);
+      });
+    });
+  </script>
+
+</body>
+</html>
