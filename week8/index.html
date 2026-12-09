@@ -3,19 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Week 8 - Code as Nature · Fall 2026</title>
-  <link rel="stylesheet" href="../style.css?v=4">
+  <title>Week 8 - Shared Sky · Code as Nature · Fall 2026</title>
+  <link rel="stylesheet" href="../style.css?v=10">
+
+  <!-- 이 페이지만 쓰는 스타일 -->
+  <style>
+    /* 홈과 같은 밤하늘 배경 */
+    body.week-page {
+      background: radial-gradient(120% 80% at 50% 0%, #0b1226 0%, var(--bg) 60%) fixed, var(--bg);
+    }
+    .week-page header,
+    .week-page footer { color: var(--text); }
+    .week-page header h1 { color: var(--muted); }
+    .week-page .page-nav a:hover { background: var(--text); color: var(--bg); }
+
+    /* 아래쪽 "지금 몇 명이 이 하늘 아래에 있는지" 문구 */
+    .sky-count {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 120px;
+      z-index: 1;
+      margin: 0;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      pointer-events: none;
+    }
+  </style>
 </head>
 
 <body class="week-page">
 
   <header>
     <h1>Week 8: Networked Systems</h1>
-    <h2>p5js</h2>
+    <h2>Shared Sky</h2>
   </header>
 
-  <!-- 초록 화면: 가로로 꽉 차게 -->
+  <!-- 하늘(작품)이 들어가는 칸 -->
   <div id="sketch"></div>
+
+  <!-- sketch.js가 여기 글자를 바꿔요 -->
+  <p class="sky-count" id="sky-count">connecting to the sky…</p>
 
   <footer>
     <nav class="page-nav">
@@ -25,8 +57,11 @@
     <p>Code as Nature · Fall 2026</p>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.8/lib/p5.min.js"></script>
-  <script src="sketch.js?v=2"></script>
+  <!-- p5.js (강의 가이드와 같은 1.11.10) + p5.party (다른 사람과 연결해 주는 도구) -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5.party@latest/dist/p5.party.js"></script>
+  <script src="sketch.js?v=3"></script>
+  <script src="../stars.js?v=1"></script>
 
 </body>
 </html>
