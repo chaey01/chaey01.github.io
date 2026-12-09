@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chaeyoung Shim — Code as Nature</title>
+  <link rel="stylesheet" href="style.css?v=5">
+
+  <!-- JS가 꺼져 있어도 사이트가 보이도록 -->
+  <noscript><style>.site { opacity: 1 !important; transform: none !important; } #intro { display: none; }</style></noscript>
+</head>
+
+<body class="home">
+
+  <!-- ========================================
+       INTRO (Aino 스타일 파티클 인트로)
+
+       data-word: 파티클로 그릴 글자.
+       클릭하면 파티클이 흩어지면서 사이트가 나타나요.
+  ======================================== -->
+  <div id="intro" data-word="CHAEYOUNG SHIM" role="button" tabindex="0" aria-label="Click to enter">
+    <canvas></canvas>
+    <p class="intro-hint">click</p>
+  </div>
+
+
+  <!-- ========================================
+       BACKGROUND (Daniel 스타일 셰이더 느낌 배경)
+       흐릿한 빛 덩어리 3개가 천천히 움직여요.
+  ======================================== -->
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+
+  <div class="site">
+    <div class="container">
+
+      <!-- ===== NAV ===== -->
+      <header class="top">
+        <a href="index.html" class="name">Code as Nature<br> 2026 Fall</a>
+        <nav class="links">
+          <a href="#work">Work</a>
+          <a href="about.html">About</a>          <!-- about.html은 나중에 만들기 -->
+          <a href="mailto:codudtla@gmail.com">Contact</a>  <!-- 내 이메일로 바꾸기 -->
+        </nav>
+      </header>
+
+
+      <!-- ===== WORK ===== -->
+      <section id="work">
+
+        <div class="week-grid">
+
+          <!-- WEEK 1: 실제 p5 스케치가 썸네일 안에서 돌아가요 -->
+          <a href="week1/index.html" class="week">
+            <div class="thumb">
+            <iframe src="week1/preview.html?v=3" tabindex="-1" title="Week 1 sketch"></iframe>            </div>
+            <div class="meta">
+              <h2>Rainbow Trail</h2>
+              <span class="num">W01</span>
+            </div>
+          </a>
+
+          <!--
+            WEEK 2~12: 아직 작업이 없는 칸은 'empty' 표시.
+            작업이 생기면 <div class="thumb empty">soon</div> 를
+            아래 둘 중 하나로 바꾸세요.
+
+            이미지:  <div class="thumb"><img src="images/week2.jpg" alt="Week 2"></div>
+            영상:    <div class="thumb"><video src="videos/week2.mp4" autoplay muted loop playsinline></video></div>
+          -->
+
+          <a href="week2/index.html" class="week">
+            <div class="thumb empty">soon</div>
+            <div class="meta"><h2>Specters of the Web</h2><span class="num">W02</span></div>
+          </a>
+
+          <a href="week3/index.html" class="week">
+          <div class="thumb"><iframe src="week3/preview.html?v=2" tabindex="-1" title="Week 3 sketch"></iframe></div>
+            <div class="meta"><h2>On Centaurism</h2><span class="num">W03</span></div>
+          </a>
+
+          <a href="week4/index.html" class="week">
+            <div class="thumb empty">soon</div>
+            <div class="meta"><h2>Art, Automation and Authoritarianism
+</h2><span class="num">W04</span></div>
+          </a>
+
+          <a href="week5/index.html" class="week">
+           <div class="thumb">
+              <iframe src="week5/index.html" tabindex="-1" title="Week 5 meme generator"></iframe>
+            </div>
+            <div class="meta"><h2>Digital Occultism and Meme Magick</h2><span class="num">W05</span></div>
+          </a>
+
+          <a href="week6/index.html" class="week">
+          <div class="thumb"><iframe src="week6/index.html?v=1" tabindex="-1" title="Week 6 meme database"></iframe></div>            <div class="meta"><h2>Excavating AI</h2><span class="num">W06</span></div>
+          </a>
+
+          <a href="week7/index.html" class="week">
+            <div class="thumb empty">soon</div>
+            <div class="meta"><h2>Networked Systems</h2><span class="num">W07</span></div>
+          </a>
+
+          <a href="week8/index.html" class="week">
+            <div class="thumb empty">soon</div>
+            <div class="meta"><h2>Completely Automated Public Turing Test to Tell Computers and Humans Apart (CAPTCHA)</h2><span class="num">W08</span></div>
+          </a>
+
+          <a href="week9/index.html" class="week">
+            <div class="thumb empty">soon</div>
+            <div class="meta"><h2>Hallucinations</h2><span class="num">W09</span></div>
+          </a>
+
+          <a href="week10/index.html" class="week">
+            <div class="thumb empty">soon</div>
+            <div class="meta"><h2>Black Gooey Universe</h2><span class="num">W10</span></div>
+          </a>
+
+          <a href="week11/index.html" class="week">
+            <div class="thumb empty">soon</div>
+            <div class="meta"><h2>Simulated Worlds</h2><span class="num">W11</span></div>
+          </a>
+
+          <a href="week12/index.html" class="week">
+            <div class="thumb empty">soon</div>
+            <div class="meta"><h2>Poetics of Encryption</h2><span class="num">W12</span></div>
+          </a>
+
+          <a href="week13/index.html" class="week">
+            <div class="thumb empty">soon</div>
+            <div class="meta"><h2>Autonomous Artworks</h2><span class="num">W13</span></div>
+          </a>
+
+          <a href="week14/index.html" class="week">
+            <div class="thumb empty">soon</div>
+            <div class="meta"><h2>Presentation</h2><span class="num">W14</span></div>
+          </a>
+
+        </div>
+      </section>
+
+
+      <!-- ===== FOOTER ===== -->
+      <footer class="site-footer">
+        <div>
+          <p class="label">Copyright</p>
+          <p>©2026 Chaeyoung Shim</p>
+        </div>
+        <div>
+        </div>
+        <div>
+          <p class="label">Get in touch</p>
+          <p class="social">
+            <a href="https://instagram.com/chaeyshim">Instagram</a>   <!-- 내 계정 주소로 바꾸기 -->
+            <a href="https://github.com/">GitHub</a>
+          </p>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+
+  <script src="intro.js?v=2"></script>
+  <script src="ring.js?v=1"></script> 
+  <script src="cursor.js?v=2"></script>
+  <!-- 소개 문장: 한 글자씩 부드럽게 나타나기 -->
+  <script>
+    (function () {
+      const el = document.querySelector(".hero h1");
+      if (!el) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const STAGGER = 28;   // 글자 사이 간격(ms)
+      const LINE_PAUSE = 900;   // ← 추가: 줄이 바뀔 때 쉬는 시간(ms)
+
+      // <br>을 기준으로 줄 나누기
+      let lines = [""];
+      el.childNodes.forEach((node) => {
+        if (node.nodeName === "BR") lines.push("");
+        else lines[lines.length - 1] += node.textContent;
+      });
+      lines = lines.map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean);
+
+      el.setAttribute("aria-label", lines.join(" "));
+      el.textContent = "";
+
+      let n = 0;
+      lines.forEach((line, l) => {
+         if (l > 0) n += LINE_PAUSE / STAGGER;   // ← 추가: 두 번째 줄부터 잠깐 쉬기
+        // 줄마다 따로 감싸기 (line-1, line-2 ...)
+        const lineSpan = document.createElement("span");
+        lineSpan.className = "line line-" + (l + 1);
+        el.append(lineSpan);
+
+        line.split(" ").forEach((word, w) => {
+          if (w > 0) lineSpan.append(" ");
+          const wordSpan = document.createElement("span");
+          wordSpan.className = "word";
+          wordSpan.setAttribute("aria-hidden", "true");
+          for (const ch of word) {
+            const c = document.createElement("span");
+            c.className = "char";
+            c.textContent = ch;
+            c.style.transitionDelay = (n++ * STAGGER) + "ms";
+            wordSpan.append(c);
+          }
+          lineSpan.append(wordSpan);
+        });
+      });
+
+      // 인트로가 끝나고 사이트가 나타난 뒤 시작
+      function start() { setTimeout(() => el.classList.add("reveal"), 600); }
+      if (document.body.classList.contains("entered")) {
+        start();
+      } else {
+        new MutationObserver((m, obs) => {
+          if (document.body.classList.contains("entered")) {
+            obs.disconnect();
+            start();
+          }
+        }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+      }
+    })();
+  </script>
+
+
+<script src="stars.js?v=1"></script>
+</body>
+</html>
