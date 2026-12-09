@@ -17,7 +17,9 @@ const MAX_STARS = 300;                 // 하늘이 기억하는 별 개수
 const LINK_DIST = 90;                  // 남겨진 별끼리 이어지는 거리(px)
 const TOUCH_DIST = 160;                // 사람(커서)끼리 이어지는 거리(px)
 const GROW_TIME = 1500;                // 이만큼(ms) 꾹 누르면 가장 큰 별
-const COLORS = ["#96e6ff", "#6ea0ff", "#be8cff", "#ff82d2", "#ebf0ff"];  // 하늘색, 파랑, 보라, 분홍, 흰색
+const DRIFT = 10;                       // 별이 흘러가는 속도 (0이면 멈춰요, 2면 두 배)
+const FLOAT = 15;                       // 별이 위아래로 일렁이는 폭(px)
+const COLORS = ["#a8f4ff", "#5aa8ff", "#ffffff", "#ff9a4a", "#ff5a78", "#ff9ae0", "#4be3c4"];  // 하늘색, 파랑, 흰색, 주황, 빨강, 분홍, 민트
 
 // ---- 공유 데이터 ----
 let sky;      // 모두가 함께 쓰는 하늘 (남겨진 별 목록)
@@ -94,12 +96,13 @@ function draw() {
 
 // ---- 1) 남겨진 별끼리 잇는 선 (함께 만든 별자리) ----
 function drawConstellations() {
-  const s = sky.stars;
+  const now = Date.now();
+  const p = sky.stars.map((st) => starPos(st, now));
   strokeWeight(0.6);
-  for (let i = 0; i < s.length; i++) {
-    for (let j = i + 1; j < s.length; j++) {
-      const ax = s[i].x * width, ay = s[i].y * height;
-      const bx = s[j].x * width, by = s[j].y * height;
+  for (let i = 0; i < p.length; i++) {
+    for (let j = i + 1; j < p.length; j++) {
+      const ax = p[i].x, ay = p[i].y;
+      const bx = p[j].x, by = p[j].y;
       const d = dist(ax, ay, bx, by);
       if (d < LINK_DIST) {
         stroke(200, 215, 255, map(d, 0, LINK_DIST, 70, 0));
@@ -116,7 +119,7 @@ function drawPlacedStars() {
   const s = sky.stars;
   for (let i = 0; i < s.length; i++) {
     const st = s[i];
-    const x = st.x * width, y = st.y * height;
+    const { x, y } = starPos(st, now);
     // 별마다 다른 박자로 반짝
     const tw = 0.75 + 0.25 * sin(frameCount * 0.05 + st.t * 0.001);
     // 막 생긴 별은 톡 하고 커지며 나타나요
@@ -125,6 +128,19 @@ function drawPlacedStars() {
     const fade = s.length >= MAX_STARS * 0.93 ? constrain(i / 20, 0.15, 1) : 1;
     drawStar(x, y, st.r * (0.4 + 0.6 * born) * (1 + (1 - born) * 0.8), st.c, tw * fade);
   }
+}
+
+
+// ---- 별이 지금 있어야 할 자리 ----
+// 남겨진 별은 오른쪽으로 천천히 흘러가고(큰 별일수록 조금 빨리), 위아래로 살짝 일렁여요.
+// 시간으로만 계산해서, 모든 사람 화면에서 같은 자리에 보여요.
+function starPos(st, now) {
+  const sec = (now - st.t) / 1000;
+  const speed = (0.0012 + st.r * 0.0006) * DRIFT;          // 1초에 화면 너비의 몇 %만큼
+  let x = (st.x + sec * speed) % 1;
+  if (x < 0) x += 1;
+  const y = st.y * height + sin(now / 2600 + st.t % 1000) * FLOAT;
+  return { x: x * width, y: y };
 }
 
 
@@ -181,7 +197,7 @@ function drawPeople(people) {
   // 별 그리기 (사람 별은 조금 크고 은은한 빛이 있어요)
   for (const p of pts) {
     const pulse = 1 + 0.12 * sin(frameCount * 0.08 + p.x);
-    drawStar(p.x, p.y, (p.me ? 5 : 6) * pulse, p.c, p.a, true);
+    drawStar(p.x, p.y, (p.me ? 4.2 : 4.6) * pulse, p.c, p.a, true);
   }
 }
 
@@ -209,7 +225,7 @@ function drawPressingStar() {
 
 function pressSize() {
   const t = constrain((millis() - pressStart) / GROW_TIME, 0, 1);
-  return lerp(1.6, 5, t * t);
+  return lerp(1.4, 4.6, t * t);
 }
 
 
@@ -228,33 +244,60 @@ function updateCount(people) {
 }
 
 
-// ---- 별 하나 그리기 (빛 번짐 + 알맹이 + 큰 별은 십자 반짝임) ----
-function drawStar(x, y, r, hex, a, glowBig) {
+// ---- 별 하나 그리기 (또렷한 알맹이 + 아주 작은 빛 + 큰 별은 가는 십자 반짝임) ----
+function drawStar(x, y, r, hex, a, isPerson) {
   const c = color(hex);
-  noStroke();
-  // 빛 번짐
+  const R = red(c), G = green(c), B = blue(c);
   const ctx = drawingContext;
-  const R = r * (glowBig ? 6 : 4);
-  const g = ctx.createRadialGradient(x, y, 0, x, y, R);
-  g.addColorStop(0, "rgba(" + red(c) + "," + green(c) + "," + blue(c) + "," + (0.35 * a) + ")");
-  g.addColorStop(1, "rgba(" + red(c) + "," + green(c) + "," + blue(c) + ",0)");
+  noStroke();
+
+  // 1) 아주 작은 빛 번짐 (뿌옇지 않게, 알맹이 바로 주변만)
+  const halo = r * 2.2;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, halo);
+  g.addColorStop(0, "rgba(" + R + "," + G + "," + B + "," + (0.45 * a) + ")");
+  g.addColorStop(1, "rgba(" + R + "," + G + "," + B + ",0)");
   ctx.fillStyle = g;
   ctx.beginPath();
-  ctx.arc(x, y, R, 0, TWO_PI);
+  ctx.arc(x, y, halo, 0, TWO_PI);
   ctx.fill();
-  // 알맹이
-  c.setAlpha(255 * a);
-  fill(c);
-  circle(x, y, r * 2);
-  // 큰 별은 십자로 반짝
-  if (r > 3) {
-    c.setAlpha(150 * a);
-    stroke(c);
-    strokeWeight(0.7);
-    const L = r * 3.2;
-    line(x - L, y, x + L, y);
-    line(x, y - L, x, y + L);
+
+  // 2) 또렷한 알맹이 (가운데는 하얗게)
+  ctx.fillStyle = "rgba(" + R + "," + G + "," + B + "," + a + ")";
+  ctx.beginPath();
+  ctx.arc(x, y, r * 0.75, 0, TWO_PI);
+  ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255," + (0.85 * a) + ")";
+  ctx.beginPath();
+  ctx.arc(x, y, r * 0.38, 0, TWO_PI);
+  ctx.fill();
+
+  // 3) 큰 별은 가늘고 긴 십자 반짝임 (끝으로 갈수록 사라져요)
+  if (r > 2.4) {
+    const L = r * (isPerson ? 4.5 : 3.8);
+    spike(x, y, L, 0, R, G, B, a);          // 가로
+    spike(x, y, 0, L, R, G, B, a);          // 세로
+    // 가장 밝은 별은 대각선 반짝임도 살짝
+    if (r > 3.6) {
+      const D = L * 0.4;
+      spike(x, y, D, D, R, G, B, a * 0.5);
+      spike(x, y, D, -D, R, G, B, a * 0.5);
+    }
   }
+}
+
+// 가운데에서 양쪽으로 가늘어지는 빛줄기
+function spike(x, y, dx, dy, R, G, B, a) {
+  const ctx = drawingContext;
+  const gr = ctx.createLinearGradient(x - dx, y - dy, x + dx, y + dy);
+  gr.addColorStop(0, "rgba(" + R + "," + G + "," + B + ",0)");
+  gr.addColorStop(0.5, "rgba(255,255,255," + (0.9 * a) + ")");
+  gr.addColorStop(1, "rgba(" + R + "," + G + "," + B + ",0)");
+  ctx.strokeStyle = gr;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(x - dx, y - dy);
+  ctx.lineTo(x + dx, y + dy);
+  ctx.stroke();
 }
 
 
@@ -285,7 +328,7 @@ function updateFakes() {
     f.x = noise(f.seed, t) * 1.2 - 0.1;
     f.y = noise(f.seed + 50, t) * 1.2 - 0.1;
     if (random() < 0.02) {
-      sky.stars.push({ x: f.x, y: f.y, r: random(1.6, 4), c: f.color, t: Date.now() });
+      sky.stars.push({ x: f.x, y: f.y, r: random(1.2, 4.2), c: f.color, t: Date.now() });
       if (sky.stars.length > 60) sky.stars.shift();
     }
   }

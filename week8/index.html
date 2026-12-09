@@ -33,6 +33,11 @@
       color: var(--muted);
       pointer-events: none;
     }
+
+    /* 마우스 화살표 숨기기: 빛나는 별만 커서가 돼요 */
+    body.week-page { cursor: none; }
+    /* 아래 버튼 위에서는 손가락 모양이 다시 보이게 */
+    .week-page .page-nav a { cursor: pointer; }
   </style>
 </head>
 
@@ -60,7 +65,7 @@
   <!-- p5.js (강의 가이드와 같은 1.11.10) + p5.party (다른 사람과 연결해 주는 도구) -->
   <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/p5.party@latest/dist/p5.party.js"></script>
-  <script src="sketch.js?v=3"></script>
+  <script src="sketch.js?v=5"></script>
   <script src="../stars.js?v=1"></script>
 
 </body>
