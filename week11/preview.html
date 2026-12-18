@@ -25,6 +25,22 @@
     <button class="tag" data-sense="mountain"></button>
   </nav>
 
+    <!-- 썸네일에서는 소리 완전히 끄기 -->
+  <script>
+    (function () {
+      const RealAC = window.AudioContext || window.webkitAudioContext;
+      if (!RealAC) return;
+      function SilentAC() {
+        const ac = new RealAC();
+        ac.suspend();
+        ac.resume = () => Promise.resolve();
+        return ac;
+      }
+      window.AudioContext = SilentAC;
+      window.webkitAudioContext = SilentAC;
+    })();
+  </script>
+
   <script src="https://chaey01.github.io/Papercut-art/script.js"></script>
   <script>
     // 소리는 끄고, 네 단어를 하나씩 차례로 켜요
